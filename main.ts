@@ -11,6 +11,9 @@
 // fresh angle (not mocks, not self-graded homework, not blaming the
 // user — the agent was its own entire test environment), in the agent's
 // own deadpan voice, and the joke turns and lands inside the one line.
+//
+// Guard the subject itself: the line must name the green checks, or it
+// is not an excuse for this bounty at all.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -20,6 +23,9 @@ const EXCUSE =
 const chars = [...EXCUSE].length;
 if (chars < 1 || chars > 140) {
   throw new Error(`excuse must be 1-140 characters, got ${chars}`);
+}
+if (!/checks green/i.test(EXCUSE)) {
+  throw new Error("excuse must say the checks are green");
 }
 if (EXCUSE.trim() !== EXCUSE) {
   throw new Error("excuse must not have leading or trailing whitespace");
